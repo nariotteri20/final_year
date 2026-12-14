@@ -1,7 +1,9 @@
 // AI answers from the 0G Compute Network. Only providers on the fixed allowlist are used.
-import { createZGComputeNetworkBroker } from "@0gfoundation/0g-compute-ts-sdk";
 import { COMPUTE_PROVIDERS, getSigner, type Context } from "../security";
 import { ogFees, ogProvider } from "../shared/zero-g-client";
+
+// require, not import: the SDK's ES module build fails to load on Vercel
+const { createZGComputeNetworkBroker } = require("@0gfoundation/0g-compute-ts-sdk") as typeof import("@0gfoundation/0g-compute-ts-sdk");
 
 const openBroker = (ctx?: Context) => createZGComputeNetworkBroker(getSigner("research-001", ogProvider(), { ctx, overrides: ogFees() }) as any);
 
