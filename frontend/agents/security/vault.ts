@@ -5,6 +5,7 @@ import { loadEnv } from "../shared/env";
 import type { AgentId } from "./policy";
 import type { SecurityAgent } from "./security-agent";
 import { GuardedSigner, type GuardedSignerOptions } from "./signer";
+import { storagePaidByResearch } from "./policy";
 
 loadEnv();
 
@@ -24,7 +25,8 @@ function loadWallet(agentId: AgentId): Wallet {
     const mnemonic = /^[0-9a-fA-F]{64}$/.test(hex) ? Mnemonic.fromEntropy(`0x${hex}`) : Mnemonic.fromPhrase(seed);
     return new Wallet(HDNodeWallet.fromMnemonic(mnemonic, "m/44'/60'/0'/0/0").privateKey);
   }
-  const name = KEY_ENV[agentId];
+  // STORAGE_PAYER=research lets the Research wallet pay for 0G records instead of the deployer
+  const name = agentId === "storage-001" && storagePaidByResearch() ? "RESEARCH_PRIVATE_KEY" : KEY_ENV[agentId];
   const key = name && process.env[name]?.trim();
   if (!key) throw new Error(`MISSING_VALUE: no key configured for ${agentId}`);
   try {

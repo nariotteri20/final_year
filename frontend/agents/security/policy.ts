@@ -27,7 +27,7 @@ export type AgentId =
   | "research-001"
   | "risk-guard-001"
   | "executor-001"
-  | "storage-001" // signs 0G storage writes (deployer key)
+  | "storage-001" // signs 0G storage writes (deployer key, or the research key when STORAGE_PAYER=research)
   | "admin-001"; // signs onboarding writes (deployer key)
 
 export type Asset = "ETH" | "USDC" | "OG" | "OG_CREDIT";
@@ -100,6 +100,9 @@ function deepFreeze<T>(value: T): T {
   return value;
 }
 
+/** STORAGE_PAYER=research: the Research wallet pays for 0G records. Anything else: the deployer wallet. */
+export const storagePaidByResearch = () => process.env.STORAGE_PAYER?.trim().toLowerCase() === "research";
+
 export function buildPolicy(env: Record<string, string | undefined>): Policy {
   const addr = (name: string): string | null => {
     const v = env[name]?.trim();
@@ -161,7 +164,7 @@ export function buildPolicy(env: Record<string, string | undefined>): Policy {
       "storage-001": {
         id: "storage-001",
         role: "storage-writer",
-        wallet: deployer,
+        wallet: storagePaidByResearch() ? research : deployer,
         actions: ["storage_write"],
         callsPerMinute: 30,
         limits: { OG: { perTx: parseEther("0.01"), perDay: parseEther("1") } },
