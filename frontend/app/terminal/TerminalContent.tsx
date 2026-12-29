@@ -176,6 +176,7 @@ export default function TerminalPage() {
                 const record = {
                   strategy, txHash: event.txHash, ogTxHash: data.ogTxHash, keeperHubId: data.keeperHubId,
                   outcome: event.status, reason: event.reason, timestamp: Date.now(), sessionId: event.sessionId,
+                  simulatedAi: event.simulatedAi === true,
                 }
                 const existing = JSON.parse(localStorage.getItem('axiom-trade-history') ?? '[]')
                 localStorage.setItem('axiom-trade-history', JSON.stringify([record, ...existing].slice(0, 50)))

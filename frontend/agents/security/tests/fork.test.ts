@@ -36,6 +36,7 @@ before(async () => {
   process.env.RPC_URL = RPC;
   process.env.KEEPERHUB_API_KEY = "local-test";
   process.env.KILL_SWITCH = "";
+  process.env.AI_FALLBACK = ""; // these tests set the AI answer themselves
 
   const env = { ...process.env, FORK_URL: "https://sepolia.base.org" };
   node = spawn(process.execPath, [HARDHAT, "node", "--port", "8546"], { cwd: CONTRACTS_DIR, env, stdio: "ignore" });

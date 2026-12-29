@@ -2,7 +2,7 @@
 import { randomBytes } from "crypto";
 import { formatEther, parseEther } from "ethers";
 import { executeSwap } from "../executor";
-import { runResearch } from "../research";
+import { aiFallbackOn, runResearch } from "../research";
 import { MIN_CONFIDENCE, runRiskCheck } from "../risk-guard";
 import { BASE_SEPOLIA, CONTRACTS, SecurityError, security, type Action, type AgentId } from "../security";
 import { loadEnv } from "../shared/env";
@@ -24,6 +24,8 @@ export interface SessionResult {
   status: SessionStatus;
   reason: string;
   txHash?: string;
+  /** True when AI_FALLBACK=rules was on: the AI decision was a fixed rule. Everything else is real. */
+  simulatedAi?: boolean;
 }
 
 class Rejected extends Error {}
@@ -39,6 +41,8 @@ export async function main(strategy: string, onLog?: (msg: string) => void): Pro
   const ctx = { sessionId };
 
   let result: SessionResult;
+  const simulatedAi = aiFallbackOn();
+  if (simulatedAi) log("[Orchestrator] NOTE: AI_FALLBACK=rules is on. The AI decision is SIMULATED by a fixed rule; prices, security checks, 0G records and the swap are real.");
   try {
     const txHash = await runSession(strategy, ctx, log);
     result = { sessionId, status: "executed", reason: "swap confirmed on Base Sepolia", txHash };
@@ -46,6 +50,7 @@ export async function main(strategy: string, onLog?: (msg: string) => void): Pro
     const status: SessionStatus = e instanceof SecurityError ? "blocked" : e instanceof Rejected ? "rejected" : "failed";
     result = { sessionId, status, reason: explain(e) };
   }
+  if (simulatedAi) result.simulatedAi = true;
 
   // Closing records. Problems here are shown, and never change the real outcome.
   if (result.status === "executed") {
