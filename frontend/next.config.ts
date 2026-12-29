@@ -1,4 +1,9 @@
 import type { NextConfig } from "next";
+import path from "path";
+import dotenv from "dotenv";
+
+// Also read the .env in the project root (frontend/.env still wins), so every API route sees the same settings
+dotenv.config({ path: path.resolve(process.cwd(), "../.env") });
 
 const nextConfig: NextConfig = {
   reactStrictMode: false,
