@@ -129,7 +129,7 @@ export default function LandingContent() {
           }}>
             <span className="status-dot live" />
             <span style={{ fontFamily: "var(--font-mono)", fontSize: "0.65rem", letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--fg-2)" }}>
-              Testnet · Base Sepolia · ETHGlobal OpenAgents
+              Testnet · Base Sepolia
             </span>
           </div>
 
@@ -338,7 +338,7 @@ export default function LandingContent() {
               <Link key={l.label} href={l.href} style={{ fontSize: "0.8rem", color: "var(--fg-3)", textDecoration: "none" }}>{l.label}</Link>
             ))}
           </div>
-          <span style={{ fontSize: "0.75rem", color: "var(--fg-4)" }}>Base Sepolia · ETHGlobal OpenAgents 2026</span>
+          <span style={{ fontSize: "0.75rem", color: "var(--fg-4)" }}>Base Sepolia</span>
         </div>
       </footer>
     </div>
