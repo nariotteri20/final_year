@@ -68,6 +68,15 @@ export async function executeSwap(params: {
     keeperError = e.message;
     log(`[KeeperHub] ${e.message}`);
   }
+  // Opt-in fallback: send the same transaction, already checked and signed by the Security Agent, through the RPC
+  if (keeperError && process.env.BROADCAST_FALLBACK?.trim().toLowerCase() === "direct") {
+    log("[Executor] FALLBACK: KeeperHub did not send it, and BROADCAST_FALLBACK=direct is set, so the same signed transaction goes through the Base Sepolia RPC");
+    try {
+      await provider.broadcastTransaction(signedTx);
+    } catch (e: any) {
+      log(`[Executor] The RPC did not accept it: ${explain(e)}`);
+    }
+  }
 
   // Only the chain decides whether the trade happened, whatever KeeperHub reported.
   log(`[Executor] Waiting for ${txHash} on Base Sepolia...`);
