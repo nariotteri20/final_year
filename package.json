@@ -1,0 +1,31 @@
+{
+  "name": "openagent-root",
+  "version": "1.0.0",
+  "description": "Axiom-Fi Monorepo",
+  "workspaces": [
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "cd frontend && npm run dev",
+    "build": "cd frontend && npm run build",
+    "agent": "ts-node --project frontend/agents/tsconfig.json frontend/agents/orchestrator/index.ts",
+    "bot": "ts-node --project frontend/agents/tsconfig.json frontend/agents/telegram/index.ts",
+    "security": "ts-node --project frontend/agents/tsconfig.json frontend/agents/security/cli.ts",
+    "setup-wallets": "ts-node --project frontend/agents/tsconfig.json frontend/agents/security/setup-wallets.ts",
+    "deploy": "cd contracts && npx hardhat run scripts/deploy-all.cjs --network baseSepolia",
+    "test": "node scripts/test.cjs",
+    "test:fork": "node scripts/test.cjs fork",
+    "install:all": "npm install && cd contracts && npm install"
+  },
+  "devDependencies": {
+    "ts-node": "^10.9.2",
+    "typescript": "^5.4.2"
+  },
+  "dependencies": {
+    "ethers": "^6.0.0",
+    "dotenv": "^16.0.0",
+    "grammy": "^1.0.0",
+    "@0gfoundation/0g-ts-sdk": "*",
+    "@0glabs/0g-serving-broker": "*"
+  }
+}

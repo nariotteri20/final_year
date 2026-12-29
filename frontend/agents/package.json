@@ -1,0 +1,25 @@
+{
+  "name": "axiom-agents",
+  "version": "1.0.0",
+  "description": "Axiom multi-agent layer",
+  "main": "orchestrator/index.ts",
+  "scripts": {
+    "test:infra": "npx ts-node scripts/test-infra.ts",
+    "test:research": "npx ts-node scripts/test-research.ts",
+    "test:executor": "npx ts-node scripts/test-executor.ts",
+    "test:full": "npx ts-node scripts/test-full.ts"
+  },
+  "dependencies": {
+    "@0gfoundation/0g-ts-sdk": "^1.2.6",
+    "@0glabs/0g-serving-broker": "^0.7.5",
+    "dotenv": "^17.4.2",
+    "ethers": "6.13.1",
+    "grammy": "^1.42.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.4.2",
+    "x402": "^1.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.25"
+  }
+}
